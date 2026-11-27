@@ -1,0 +1,931 @@
+@import "tailwindcss";
+
+/*
+  MYHRCRAFT design language: editorial minimalism on a near-white page, one pop green, a deep forest for
+  dark bands. Hand-built on Tailwind to keep public pages fast.
+
+  Colour rule: pop green #14C76B is the only accent. It is a fill (buttons, highlights, marks) with dark ink
+  on it; on white, text and links use the deeper #047A42 so they pass contrast. Red is reserved for errors.
+
+  Shape rule: anything you press or that labels (buttons, chips, tags, nav links) is a full pill; cards,
+  tiles, photos and panels use --radius-card (1.25rem); fields use --radius-field (0.75rem); small cells on
+  boards use --radius-cell (0.5rem). Nothing else is rounded.
+*/
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-sunken-hover: var(--sunken-hover);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-action: var(--action);
+  --color-pop: var(--pop);
+  --color-forest: var(--forest);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: var(--font-brand), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-brand-mono), var(--font-bengali), ui-monospace, monospace;
+  --radius-card: 1.25rem;
+  --radius-field: 0.75rem;
+  --radius-cell: 0.5rem;
+}
+
+:root {
+  color-scheme: light dark;
+  --pop: #14c76b;
+  --forest: #0e2219;
+  --bg: #fcfdfc;
+  --surface: #ffffff;
+  --sunken: #f1f5f2;
+  --sunken-hover: #e5ede8;
+  --field: #ffffff;
+  --field-on-layer: #ffffff;
+  --field-line: #c9d4cd;
+  --ink: #0d1a13;
+  --muted: #56655c;
+  --line: #e2e8e4;
+  --accent: #047a42;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f7ec;
+  --action: #14c76b;
+  --action-hover: #10b460;
+  --action-ink: #0d1a13;
+  --shadow: 13 26 19;
+  --warn: #c8202a;
+  --warn-soft: #fff1f1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a120d;
+    --surface: #121c16;
+    --sunken: #15201a;
+    --sunken-hover: #1c2a22;
+    --field: #121c16;
+    --field-on-layer: #1c2a22;
+    --field-line: #33463b;
+    --ink: #eef4f0;
+    --muted: #a3b3aa;
+    --line: #24332b;
+    --accent: #14c76b;
+    --accent-ink: #0d1a13;
+    --accent-soft: #0f2e1e;
+    --shadow: 0 0 0;
+    --warn: #ff8389;
+    --warn-soft: #2d0709;
+  }
+}
+
+/* A forest band inside any page, such as the footer. Tokens are re-scoped, so components inside just work. */
+.theme-dark {
+  color-scheme: dark;
+  accent-color: var(--action);
+  --bg: #0e2219;
+  --surface: #15291f;
+  --sunken: #15291f;
+  --sunken-hover: #1d3529;
+  --field: #15291f;
+  --field-on-layer: #1d3529;
+  --field-line: #3a5246;
+  --ink: #eef4f0;
+  --muted: #a3b3aa;
+  --line: #24392e;
+  --accent: #14c76b;
+  --accent-ink: #0d1a13;
+  --accent-soft: #123a26;
+  --shadow: 0 0 0;
+  --warn: #ff8389;
+  --warn-soft: #2d0709;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* The closing call to action: dark ink on the pop green. */
+.theme-action {
+  color-scheme: light;
+  --bg: #14c76b;
+  --surface: #2bd07b;
+  --sunken: #2bd07b;
+  --sunken-hover: #45d78b;
+  --ink: #0d1a13;
+  --muted: #173d27;
+  --line: #0fa75a;
+  --accent: #0d1a13;
+  --accent-ink: #14c76b;
+  --action: #0d1a13;
+  --action-hover: #1c2a22;
+  --action-ink: #ffffff;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  h1 {
+    letter-spacing: -0.035em;
+  }
+  :lang(bn) h1,
+  :lang(bn) h2,
+  :lang(bn) h3 {
+    font-weight: 600;
+  }
+}
+
+html {
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  accent-color: var(--action);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Left unlayered on purpose: Tailwind's text-* sizes set tight line heights that would clip Bangla conjuncts. */
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+:lang(bn) {
+  line-height: 1.7;
+  letter-spacing: normal !important;
+}
+:lang(bn) h1,
+:lang(bn) h2,
+:lang(bn) h3 {
+  line-height: 1.34;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--pop);
+  color: #0d1a13;
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Reading pages stay on the left edge of the grid instead of floating in the middle. */
+  .narrow > * {
+    max-width: 48rem;
+  }
+  .narrow-sm > * {
+    max-width: 36rem;
+  }
+
+  .section {
+    padding-block: 3.5rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 6rem;
+    }
+  }
+
+  .display {
+    font-size: clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem);
+    line-height: 1.02;
+  }
+  :lang(bn) .display {
+    font-size: clamp(2.125rem, 1.5rem + 2.2vw, 3.25rem);
+    line-height: 1.3;
+  }
+  .section-title {
+    font-size: clamp(1.875rem, 1.4rem + 1.6vw, 3rem);
+  }
+
+  .lede {
+    max-width: 58ch;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* The one green word in an editorial headline. */
+  .pop-mark {
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--pop) 55%, transparent) 62%);
+    padding-inline: 0.06em;
+  }
+
+  /* Small data set in mono: dates, day numbers, certificate IDs. */
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.375rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      box-shadow 160ms ease,
+      transform 160ms ease;
+  }
+  .btn:active:not([disabled]) {
+    transform: scale(0.98);
+  }
+  /* Links that go somewhere carry an arrow, buttons that submit do not. */
+  a.btn:not(.btn-sm):not(:has(svg))::after {
+    content: "";
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' d='M3.5 10h13M11.5 5l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 160ms ease;
+  }
+  a.btn:hover::after {
+    transform: translateX(3px);
+  }
+  .btn[disabled],
+  .btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--action);
+    color: var(--action-ink);
+  }
+  .btn-primary:hover {
+    background: var(--action-hover);
+  }
+  .btn-secondary {
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+    color: var(--ink);
+  }
+  .btn-secondary:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn-sm {
+    min-height: 2.5rem;
+    gap: 0.5rem;
+    padding: 0.375rem 1rem;
+    font-size: 0.875rem;
+  }
+  .btn-set {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  @media (max-width: 639px) {
+    .btn-set .btn {
+      flex: 1 1 100%;
+    }
+  }
+
+  .link {
+    color: var(--accent);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+  .link:hover,
+  p .link {
+    text-decoration: underline;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+
+  /* Simple cards. In a grid, give them a real gap (gap-3 or gap-4). Linked cards lift and turn green at the edge. */
+  .tile {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--surface);
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease,
+      transform 200ms ease,
+      background-color 200ms ease;
+  }
+  @media (min-width: 768px) {
+    .tile {
+      padding: 1.75rem;
+    }
+  }
+  a.tile:hover,
+  .tile-hover:hover {
+    border-color: var(--pop);
+    box-shadow: 0 18px 40px -22px rgb(var(--shadow) / 0.35);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a.tile:hover,
+    .tile-hover:hover {
+      transform: translateY(-3px);
+    }
+  }
+  .tile-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 2.5rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .tile-arrow svg {
+    transition: transform 200ms ease;
+  }
+  a.tile:hover .tile-arrow svg {
+    transform: translateX(4px);
+  }
+  .tile-sunken {
+    background: var(--sunken);
+    border-color: transparent;
+  }
+  .tile-action {
+    --ink: #0d1a13;
+    --muted: #173d27;
+    --accent: #0d1a13;
+    background: var(--pop);
+    border-color: var(--pop);
+    color: #0d1a13;
+  }
+  a.tile-action:hover {
+    background: #10b460;
+    border-color: #0d1a13;
+  }
+  .tile-forest {
+    --ink: #eef4f0;
+    --muted: #a3b3aa;
+    --accent: #14c76b;
+    --line: #24392e;
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #eef4f0;
+  }
+  .tile .input,
+  .bg-sunken .input {
+    background-color: var(--field-on-layer);
+  }
+
+  /* Rows that act as links: hairlines, and the whole row reacts. */
+  .row-link {
+    display: block;
+    border-top: 1px solid var(--line);
+    transition: background-color 160ms ease;
+  }
+  .row-link:hover {
+    background: var(--sunken);
+  }
+  .row-link:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* Accordion on a native <details>. */
+  .acc {
+    border-top: 1px solid var(--line);
+  }
+  .acc:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .acc > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.25rem;
+    padding: 0.875rem 0.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .acc > summary::-webkit-details-marker {
+    display: none;
+  }
+  .acc > summary:hover {
+    color: var(--accent);
+  }
+  .acc > summary::after {
+    content: "";
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' d='M3 6l5 5 5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 160ms ease;
+  }
+  .acc[open] > summary::after {
+    transform: rotate(180deg);
+  }
+  .acc-body {
+    padding: 0 0.25rem 1.25rem;
+    max-width: 62ch;
+    color: var(--muted);
+  }
+
+  /* Filter links: blog categories, practice topics, leaderboard periods. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0.25rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.875rem;
+    color: var(--muted);
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+  .chip:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .chip-on,
+  .chip-on:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  /* Header and sidebar links. */
+  .shell-link {
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    padding-inline: 0.875rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+  .shell-link:hover {
+    background: var(--sunken);
+  }
+  .shell-link[aria-current="page"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .side-link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .side-link:hover {
+    background: var(--sunken);
+  }
+  .side-link[aria-current="page"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .hint {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .error {
+    font-size: 0.875rem;
+    color: var(--warn);
+  }
+  .input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--field-line);
+    border-radius: var(--radius-field);
+    background-color: var(--field);
+    color: var(--ink);
+    font-size: 1rem;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  .input::placeholder {
+    color: var(--muted);
+  }
+  .input:hover {
+    border-color: var(--muted);
+  }
+  .input:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--pop) 35%, transparent);
+  }
+  .input:user-invalid,
+  .input[aria-invalid="true"] {
+    border-color: var(--warn);
+    box-shadow: 0 0 0 1px var(--warn);
+  }
+  select.input {
+    appearance: none;
+    padding-inline-end: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2356655c' stroke-width='1.5' stroke-linecap='round' d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+    background-size: 1rem;
+    background-repeat: no-repeat;
+  }
+  textarea.input {
+    min-height: 7rem;
+  }
+  input[type="radio"],
+  input[type="checkbox"] {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+  }
+  /* Older browsers without accent-color still get on-brand controls. */
+  @supports not (accent-color: red) {
+    input[type="radio"],
+    input[type="checkbox"] {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+    }
+    input[type="radio"] {
+      border-radius: 50%;
+    }
+    input[type="radio"]:checked,
+    input[type="checkbox"]:checked {
+      border: 4px solid var(--action);
+    }
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 999px;
+    background: var(--sunken);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .tag-accent {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .tag-warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  /* Staff-written Markdown: blog posts, lessons, templates. */
+  .prose-hr {
+    max-width: 68ch;
+    font-size: 1.0625rem;
+  }
+  .prose-hr > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-hr h2 {
+    font-size: 1.75rem;
+    margin-top: 2em;
+  }
+  .prose-hr h3 {
+    font-size: 1.25rem;
+    margin-top: 1.6em;
+  }
+  .prose-hr ul {
+    list-style: disc;
+    padding-inline-start: 1.25rem;
+  }
+  .prose-hr ol {
+    list-style: decimal;
+    padding-inline-start: 1.25rem;
+  }
+  .prose-hr li + li {
+    margin-top: 0.4em;
+  }
+  .prose-hr a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .prose-hr blockquote {
+    border-inline-start: 3px solid var(--pop);
+    padding-inline-start: 1rem;
+    color: var(--muted);
+  }
+  .prose-hr table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+  }
+  .prose-hr td,
+  .prose-hr th {
+    border: 1px solid var(--line);
+    padding: 0.5rem 0.75rem;
+    text-align: start;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  .data-table th {
+    text-align: start;
+    background: var(--sunken);
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .data-table tbody tr:hover {
+    background: var(--sunken);
+  }
+  /* Relative, so visually hidden labels inside stay in this box instead of widening the whole page. */
+  .table-scroll {
+    position: relative;
+    overflow-x: auto;
+  }
+
+  /* The 30-square board: a picture of the course, day by day. Always on a forest band. */
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 0.375rem;
+    width: 100%;
+    aspect-ratio: 6 / 5;
+    max-height: 46rem;
+  }
+  .mosaic > li {
+    padding: 0.5rem;
+    border-radius: var(--radius-cell);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+  @media (min-width: 768px) {
+    .mosaic > li {
+      padding: 0.75rem;
+      font-size: 0.875rem;
+    }
+  }
+  .mosaic-locked {
+    background: #1d3529;
+    color: #a3b3aa;
+  }
+  .mosaic-locked.mosaic-milestone {
+    background: #24392e;
+    color: #c9d6ce;
+  }
+  .mosaic-done {
+    background: #14c76b;
+    color: #0d1a13;
+  }
+  .mosaic-done.mosaic-milestone {
+    background: #047a42;
+    color: #ffffff;
+  }
+  .mosaic-open {
+    background: #ffffff;
+    color: #0d1a13;
+    font-weight: 600;
+    box-shadow: 0 0 0 2px #14c76b;
+  }
+
+  progress {
+    appearance: none;
+    height: 0.5rem;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--line);
+    border: 0;
+  }
+  progress::-webkit-progress-bar {
+    background: var(--line);
+  }
+  progress::-webkit-progress-value {
+    background: var(--action);
+  }
+  progress::-moz-progress-bar {
+    background: var(--action);
+  }
+
+  /* The certificate preview scales as one piece: 1em is 10pt on the real 842pt-wide PDF. It is paper, so always light. */
+  .cert-frame {
+    container-type: inline-size;
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.45);
+  }
+  .cert {
+    position: relative;
+    aspect-ratio: 842 / 595;
+    color-scheme: light;
+    background: #ffffff;
+    color: #0d1a13;
+    font-size: calc(100cqw / 84.2);
+  }
+  /* Marks the picture as a specimen. The real PDF does not have this. */
+  .cert-sample {
+    position: absolute;
+    top: 11%;
+    right: 4.75%;
+    padding: 0.25em 0.8em;
+    border-radius: 999px;
+    background: #e3f7ec;
+    color: #047a42;
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  /* Keeps text over a photo readable, whatever the photo. Darkest behind the words, lighter where there are none. */
+  .photo-scrim {
+    background: rgb(14 34 25 / 0.86);
+  }
+  @media (min-width: 1024px) {
+    .photo-scrim {
+      background: linear-gradient(90deg, rgb(14 34 25 / 0.94) 0%, rgb(14 34 25 / 0.82) 50%, rgb(14 34 25 / 0.36) 100%);
+    }
+  }
+
+  /* Full-bleed split: text lines up with the page grid, the visual runs to the screen edge. */
+  .hero-text {
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .hero-text {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-text {
+      padding-inline-start: max(2rem, calc((100vw - 90rem) / 2 + 2rem));
+    }
+  }
+
+  /* Asymmetric bento: 6 columns on desktop. Each cell says its own span, so the grid never leaves a hole. */
+  .bento {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  @media (min-width: 640px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .bento {
+      gap: 1rem;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-auto-rows: minmax(13rem, auto);
+    }
+  }
+}
+
+/* Curved carousel: native scroll snap. Slides bend back along an arc as they leave the centre. */
+.arc {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 24rem);
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-block: 1.5rem 2rem;
+  padding-inline: max(1rem, calc(50% - min(41%, 12rem)));
+  perspective: 1400px;
+}
+.arc::-webkit-scrollbar {
+  display: none;
+}
+.arc > * {
+  scroll-snap-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arc {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .arc > * {
+      animation: arc-bend auto linear both;
+      animation-timeline: view(inline);
+    }
+    @keyframes arc-bend {
+      0% {
+        transform: translateY(2.5rem) rotateY(28deg) rotateZ(5deg) scale(0.88);
+        opacity: 0.45;
+      }
+      50% {
+        transform: none;
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(2.5rem) rotateY(-28deg) rotateZ(-5deg) scale(0.88);
+        opacity: 0.45;
+      }
+    }
+  }
+}
+
+/* Lets the sticky mobile bar sit above the home indicator. */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* The board fills in once, in day order, to show the sequence. Headlines never animate: they are the LCP. */
+@media (prefers-reduced-motion: no-preference) {
+  .mosaic-done {
+    animation: mosaic-fill 240ms ease both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+  @keyframes mosaic-fill {
+    from {
+      background-color: #1d3529;
+      color: #a3b3aa;
+    }
+  }
+}
+
+dialog::backdrop {
+  background: rgb(14 34 25 / 0.55);
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

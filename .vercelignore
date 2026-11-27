@@ -1,0 +1,12 @@
+# Never upload secrets, local data or private documents when deploying with the Vercel CLI.
+.env
+.env.*
+!.env.example
+.localdb
+uploads
+backups
+test-results
+playwright-report
+*.docx
+node_modules
+.next

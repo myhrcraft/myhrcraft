@@ -1,0 +1,60 @@
+# Lives at /opt/hrcraft/docker-compose.yml on the EC2 instance, beside .env and Caddyfile.
+services:
+  app:
+    image: ${APP_IMAGE}
+    restart: always
+    env_file: .env
+    environment:
+      NODE_ENV: production
+    # Bound to localhost for the daily cron call. Public traffic only arrives through Caddy.
+    ports:
+      - "127.0.0.1:3000:3000"
+    mem_limit: 1200m
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: always
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging: *logging
+
+  # docker compose run --rm migrate
+  migrate:
+    image: ${MIGRATOR_IMAGE}
+    profiles: ["tools"]
+    env_file: .env
+
+  # Only if you skip RDS at the start: docker compose --profile selfdb up -d
+  # Back this volume up yourself. RDS is strongly recommended, because certificates and payments
+  # cannot be recreated if this disk is lost.
+  db:
+    image: postgres:17-alpine
+    profiles: ["selfdb"]
+    restart: always
+    environment:
+      POSTGRES_USER: hrcraft
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      POSTGRES_DB: hrcraft
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    logging: *logging
+
+volumes:
+  caddy_data:
+  caddy_config:
+  pg_data:

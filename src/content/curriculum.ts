@@ -1,0 +1,205 @@
+// The 30-chip map from the MYHRCRAFT plan. The seed script copies this into the database, where
+// trainers can replace the short lesson text and add videos from the admin portal.
+
+export type ChipKind = "LESSON" | "QUIZ" | "CAPSTONE" | "EXAM";
+
+interface Text {
+  en: string;
+  bn: string;
+}
+
+export interface CurriculumDay {
+  day: number;
+  week: number;
+  kind: ChipKind;
+  title: Text;
+  content: Text;
+  task: Text;
+  minutes: number;
+}
+
+export const WEEK_TITLES: Text[] = [
+  { en: "Week 1: Foundations and Labour Act", bn: "সপ্তাহ ১: ভিত্তি ও শ্রম আইন" },
+  { en: "Week 2: Recruitment and onboarding", bn: "সপ্তাহ ২: নিয়োগ ও অনবোর্ডিং" },
+  { en: "Week 3: Pay, leave and settlement", bn: "সপ্তাহ ৩: বেতন, ছুটি ও চূড়ান্ত নিষ্পত্তি" },
+  { en: "Week 4: Performance and employee relations", bn: "সপ্তাহ ৪: পারফরম্যান্স ও কর্মী সম্পর্ক" },
+  { en: "Days 29-30: Prove it", bn: "দিন ২৯-৩০: প্রমাণ করুন" },
+];
+
+function lesson(day: number, week: number, titleEn: string, titleBn: string, contentEn: string, contentBn: string, taskEn: string, taskBn: string): CurriculumDay {
+  return {
+    day,
+    week,
+    kind: "LESSON",
+    title: { en: titleEn, bn: titleBn },
+    content: { en: contentEn, bn: contentBn },
+    task: { en: taskEn, bn: taskBn },
+    minutes: 15,
+  };
+}
+
+function quiz(day: number, week: number): CurriculumDay {
+  return {
+    day,
+    week,
+    kind: "QUIZ",
+    title: { en: `Week ${week} quiz`, bn: `সপ্তাহ ${["১", "২", "৩", "৪"][week - 1]} কুইজ` },
+    content: {
+      en: "A short auto-graded quiz on this week's chips. You need 60% to unlock the next week, and you can retake it.",
+      bn: "এই সপ্তাহের চিপগুলোর ওপর স্বয়ংক্রিয়ভাবে মূল্যায়িত একটি ছোট কুইজ। পরের সপ্তাহ খুলতে ৬০% দরকার। আবার চেষ্টা করা যাবে।",
+    },
+    task: { en: "Answer every question, then submit.", bn: "সব প্রশ্নের উত্তর দিয়ে জমা দিন।" },
+    minutes: 10,
+  };
+}
+
+export const CURRICULUM: CurriculumDay[] = [
+  lesson(1, 1, "HR role today", "আজকের HR-এর ভূমিকা",
+    "What HR is actually responsible for in a Bangladeshi company, and how the role moves from record keeping to supporting business decisions.",
+    "একটি বাংলাদেশি প্রতিষ্ঠানে HR আসলে কী কী দায়িত্ব পালন করে, এবং রেকর্ড রাখা থেকে ব্যবসায়িক সিদ্ধান্তে সহায়তার দিকে এই ভূমিকা কীভাবে এগোয়।",
+    "List the five HR tasks that take most of your time, or would in your target job. Mark each as administrative or strategic.",
+    "যে পাঁচটি HR কাজে আপনার (বা আপনার লক্ষ্য চাকরিতে) সবচেয়ে বেশি সময় যায়, তার তালিকা করুন। প্রতিটিকে প্রশাসনিক অথবা কৌশলগত হিসেবে চিহ্নিত করুন।"),
+  lesson(2, 1, "Labour Act map", "শ্রম আইনের মানচিত্র",
+    "How the Bangladesh Labour Act and Rules are organised, and how to find the section you need quickly. Always work from the latest official text.",
+    "বাংলাদেশ শ্রম আইন ও বিধিমালা কীভাবে সাজানো এবং দরকারি ধারা দ্রুত কীভাবে খুঁজে পাবেন। সব সময় সর্বশেষ সরকারি পাঠ থেকে কাজ করুন।",
+    "Build a one-page index: appointment, working hours, leave, wages, termination. Note where each topic sits in the current law.",
+    "এক পৃষ্ঠার একটি সূচি তৈরি করুন: নিয়োগ, কর্মঘণ্টা, ছুটি, মজুরি, চাকরি সমাপ্তি। বর্তমান আইনে প্রতিটি বিষয় কোথায় আছে তা লিখুন।"),
+  lesson(3, 1, "Worker vs staff", "শ্রমিক বনাম স্টাফ",
+    "Why the legal classification of an employee matters, and how it changes the rights and processes that apply to them.",
+    "কর্মীর আইনি শ্রেণিবিভাগ কেন গুরুত্বপূর্ণ, এবং এতে তাঁর অধিকার ও প্রযোজ্য প্রক্রিয়া কীভাবে বদলায়।",
+    "Take five job titles from a real or sample company. Classify each one and write one line explaining why.",
+    "একটি বাস্তব বা নমুনা প্রতিষ্ঠান থেকে পাঁচটি পদ নিন। প্রতিটির শ্রেণি নির্ধারণ করে কারণ এক লাইনে লিখুন।"),
+  lesson(4, 1, "Appointment letter", "নিয়োগপত্র",
+    "What every appointment letter must state, the clauses that cause disputes later, and how to keep the format consistent.",
+    "প্রতিটি নিয়োগপত্রে কী কী থাকতেই হবে, কোন ধারা পরে বিরোধ তৈরি করে, এবং ফরম্যাট কীভাবে একরকম রাখবেন।",
+    "Draft a complete appointment letter for a mid-level officer and upload it.",
+    "একজন মধ্যম স্তরের কর্মকর্তার জন্য একটি পূর্ণাঙ্গ নিয়োগপত্র তৈরি করে আপলোড করুন।"),
+  lesson(5, 1, "Service rules", "সার্ভিস রুলস",
+    "When a company needs written service rules, what they should cover and how they relate to the law.",
+    "কখন একটি প্রতিষ্ঠানের লিখিত সার্ভিস রুলস দরকার, এতে কী থাকা উচিত এবং আইনের সঙ্গে এর সম্পর্ক কী।",
+    "Write the table of contents for service rules for a 100-person company.",
+    "১০০ জনের একটি প্রতিষ্ঠানের সার্ভিস রুলসের সূচিপত্র লিখুন।"),
+  lesson(6, 1, "HR records", "HR রেকর্ড",
+    "Which personnel files and registers to keep, for how long, and how to keep employee data private and audit-ready.",
+    "কোন কর্মী ফাইল ও রেজিস্টার রাখতে হবে, কতদিন রাখতে হবে এবং কর্মীর তথ্য গোপন ও অডিটের জন্য প্রস্তুত রাখবেন কীভাবে।",
+    "Create a checklist of the documents that belong in one employee's personnel file.",
+    "একজন কর্মীর পার্সোনেল ফাইলে কোন কোন নথি থাকবে তার একটি চেকলিস্ট তৈরি করুন।"),
+  quiz(7, 1),
+  lesson(8, 2, "Workforce plan", "ওয়ার্কফোর্স পরিকল্পনা",
+    "Turning a business plan into a headcount plan: who you need, when you need them and what it costs.",
+    "ব্যবসায়িক পরিকল্পনাকে জনবল পরিকল্পনায় রূপান্তর: কাকে, কখন দরকার এবং খরচ কত।",
+    "Make a simple 12-month headcount plan for one department, with the reason for each new position.",
+    "একটি বিভাগের জন্য ১২ মাসের সহজ জনবল পরিকল্পনা করুন, প্রতিটি নতুন পদের কারণসহ।"),
+  lesson(9, 2, "Job description", "জব ডেসক্রিপশন",
+    "Writing job descriptions that attract the right people and later support performance reviews.",
+    "এমন জব ডেসক্রিপশন লেখা যা সঠিক প্রার্থী আনে এবং পরে পারফরম্যান্স মূল্যায়নেও কাজে লাগে।",
+    "Write a one-page job description for an HR Executive, with outcomes rather than a list of duties.",
+    "একজন HR Executive-এর জন্য এক পৃষ্ঠার জব ডেসক্রিপশন লিখুন, শুধু দায়িত্বের তালিকা নয়, প্রত্যাশিত ফলাফলসহ।"),
+  lesson(10, 2, "Sourcing candidates", "প্রার্থী খোঁজা",
+    "Choosing channels, writing a job post people finish reading, and tracking which source gives you good hires.",
+    "চ্যানেল বাছাই, এমন জব পোস্ট লেখা যা মানুষ শেষ পর্যন্ত পড়ে, এবং কোন উৎস থেকে ভালো নিয়োগ আসছে তা ট্র্যাক করা।",
+    "Write a job post for the role from Day 9 and choose three channels. Explain each choice in one line.",
+    "৯ম দিনের পদের জন্য একটি জব পোস্ট লিখুন এবং তিনটি চ্যানেল বেছে নিন। প্রতিটির কারণ এক লাইনে লিখুন।"),
+  lesson(11, 2, "Interview skills", "ইন্টারভিউ দক্ষতা",
+    "Structured interviews, behavioural questions and scorecards, so that decisions rest on evidence and not on instinct.",
+    "কাঠামোবদ্ধ ইন্টারভিউ, আচরণভিত্তিক প্রশ্ন ও স্কোরকার্ড, যাতে সিদ্ধান্ত অনুমানের বদলে প্রমাণের ওপর দাঁড়ায়।",
+    "Prepare five behavioural questions and a simple scorecard for the same role.",
+    "একই পদের জন্য পাঁচটি আচরণভিত্তিক প্রশ্ন এবং একটি সহজ স্কোরকার্ড তৈরি করুন।"),
+  lesson(12, 2, "Selection and offer", "নির্বাচন ও অফার",
+    "Comparing finalists fairly, checking references and writing an offer that avoids misunderstandings.",
+    "চূড়ান্ত প্রার্থীদের ন্যায্যভাবে তুলনা, রেফারেন্স যাচাই এবং ভুল বোঝাবুঝি এড়ানো অফার লেটার লেখা।",
+    "Write an offer letter for your chosen candidate, with salary breakdown and joining date.",
+    "আপনার নির্বাচিত প্রার্থীর জন্য বেতনের বিভাজন ও যোগদানের তারিখসহ একটি অফার লেটার লিখুন।"),
+  lesson(13, 2, "Onboarding", "অনবোর্ডিং",
+    "A practical first-30-days plan that gets a new hire productive and reduces early resignations.",
+    "প্রথম ৩০ দিনের একটি বাস্তব পরিকল্পনা, যা নতুন কর্মীকে দ্রুত কাজে দক্ষ করে এবং শুরুতেই চাকরি ছাড়ার হার কমায়।",
+    "Create a first-week onboarding checklist with an owner for each item.",
+    "প্রতিটি কাজের দায়িত্বপ্রাপ্ত ব্যক্তিসহ প্রথম সপ্তাহের অনবোর্ডিং চেকলিস্ট তৈরি করুন।"),
+  quiz(14, 2),
+  lesson(15, 3, "Salary structure", "বেতন কাঠামো",
+    "Grades, bands and allowances: building a salary structure that is fair inside the company and competitive outside it.",
+    "গ্রেড, ব্যান্ড ও ভাতা: এমন বেতন কাঠামো তৈরি যা প্রতিষ্ঠানের ভেতরে ন্যায্য এবং বাজারে প্রতিযোগিতামূলক।",
+    "Draft a simple five-grade salary structure with basic pay and allowances.",
+    "মূল বেতন ও ভাতাসহ পাঁচটি গ্রেডের একটি সহজ বেতন কাঠামো তৈরি করুন।"),
+  lesson(16, 3, "Payroll basics", "পে-রোলের মৌলিক বিষয়",
+    "The monthly payroll cycle: inputs, deductions, tax, approvals and how to avoid repeat errors.",
+    "মাসিক পে-রোল চক্র: ইনপুট, কর্তন, কর, অনুমোদন এবং একই ভুল বারবার হওয়া এড়ানোর উপায়।",
+    "Calculate one month's payroll for three sample employees in a spreadsheet and upload it.",
+    "তিনজন নমুনা কর্মীর এক মাসের পে-রোল স্প্রেডশিটে হিসাব করে আপলোড করুন।"),
+  lesson(17, 3, "Leave and holidays", "ছুটি ও অবকাশ",
+    "Types of leave, how to record them, and how to write a leave policy people can follow. Check entitlements against the current law.",
+    "ছুটির ধরন, রেকর্ড রাখার পদ্ধতি এবং সহজে মানা যায় এমন ছুটি নীতি লেখা। প্রাপ্যতা বর্তমান আইনের সঙ্গে মিলিয়ে নিন।",
+    "Write a one-page leave policy and cite the section of the current law for each entitlement.",
+    "এক পৃষ্ঠার ছুটি নীতি লিখুন এবং প্রতিটি প্রাপ্যতার জন্য বর্তমান আইনের ধারা উল্লেখ করুন।"),
+  lesson(18, 3, "Overtime rules", "ওভারটাইমের নিয়ম",
+    "Working hours, approvals and how to calculate overtime correctly for those it applies to.",
+    "কর্মঘণ্টা, অনুমোদন এবং যাঁদের জন্য প্রযোজ্য তাঁদের ওভারটাইম সঠিকভাবে হিসাব করার পদ্ধতি।",
+    "Calculate overtime for a sample worker across one month and show your formula.",
+    "একজন নমুনা শ্রমিকের এক মাসের ওভারটাইম হিসাব করে সূত্রসহ দেখান।"),
+  lesson(19, 3, "PF and gratuity", "PF ও গ্র্যাচুইটি",
+    "How provident fund and gratuity schemes work, who administers them and what employees are owed.",
+    "প্রভিডেন্ট ফান্ড ও গ্র্যাচুইটি স্কিম কীভাবে কাজ করে, কে পরিচালনা করে এবং কর্মীর প্রাপ্য কী।",
+    "Write a one-page explainer on PF and gratuity for new joiners in plain language.",
+    "নতুন কর্মীদের জন্য সহজ ভাষায় PF ও গ্র্যাচুইটি নিয়ে এক পৃষ্ঠার ব্যাখ্যা লিখুন।"),
+  lesson(20, 3, "Final settlement", "চূড়ান্ত নিষ্পত্তি",
+    "Everything owed when someone leaves: dues, leave encashment, benefits and deductions, with the paperwork to close the file.",
+    "কেউ চাকরি ছাড়লে কী কী প্রাপ্য: পাওনা, ছুটি নগদায়ন, সুবিধা ও কর্তন, ফাইল বন্ধ করার কাগজপত্রসহ।",
+    "Calculate the final settlement for a sample resignation case and upload your working.",
+    "একটি নমুনা ইস্তফার ক্ষেত্রে চূড়ান্ত নিষ্পত্তি হিসাব করে আপনার হিসাব আপলোড করুন।"),
+  quiz(21, 3),
+  lesson(22, 4, "KPIs and goals", "KPI ও লক্ষ্য",
+    "Setting goals that people understand and can influence, and measuring them without creating paperwork for its own sake.",
+    "এমন লক্ষ্য ঠিক করা যা কর্মী বোঝেন ও প্রভাবিত করতে পারেন, এবং অকারণ কাগজপত্র ছাড়াই তা পরিমাপ করা।",
+    "Write five KPIs for an HR Executive, each with a target and a data source.",
+    "একজন HR Executive-এর জন্য লক্ষ্য ও তথ্যের উৎসসহ পাঁচটি KPI লিখুন।"),
+  lesson(23, 4, "Appraisal", "মূল্যায়ন",
+    "Running an appraisal cycle that is consistent across managers and connected to pay and development.",
+    "এমন মূল্যায়ন চক্র পরিচালনা যা সব ম্যানেজারের কাছে একরকম এবং বেতন ও উন্নয়নের সঙ্গে যুক্ত।",
+    "Design a one-page appraisal form with a clear rating scale.",
+    "স্পষ্ট রেটিং স্কেলসহ এক পৃষ্ঠার মূল্যায়ন ফরম তৈরি করুন।"),
+  lesson(24, 4, "Feedback talks", "ফিডব্যাক আলোচনা",
+    "Having honest performance conversations: preparing, staying specific and agreeing on what happens next.",
+    "পারফরম্যান্স নিয়ে খোলামেলা আলোচনা: প্রস্তুতি, সুনির্দিষ্ট থাকা এবং পরবর্তী পদক্ষেপে একমত হওয়া।",
+    "Write a short script for a feedback talk with an employee who keeps missing deadlines.",
+    "বারবার সময়সীমা পার করা একজন কর্মীর সঙ্গে ফিডব্যাক আলোচনার একটি ছোট স্ক্রিপ্ট লিখুন।"),
+  lesson(25, 4, "Discipline process", "শৃঙ্খলা প্রক্রিয়া",
+    "The fair sequence for misconduct cases: notice, inquiry, a chance to respond, decision and records.",
+    "অসদাচরণের ক্ষেত্রে ন্যায্য ধাপ: নোটিশ, তদন্ত, জবাবের সুযোগ, সিদ্ধান্ত ও রেকর্ড।",
+    "Draft a show-cause notice for a sample misconduct case.",
+    "একটি নমুনা অসদাচরণের ঘটনায় কারণ দর্শানোর নোটিশ তৈরি করুন।"),
+  lesson(26, 4, "Grievance handling", "অভিযোগ নিষ্পত্তি",
+    "Giving employees a route to raise problems, handling them on time and keeping a record.",
+    "কর্মীদের সমস্যা জানানোর পথ তৈরি, সময়মতো নিষ্পত্তি এবং রেকর্ড রাখা।",
+    "Map a grievance process for your company on one page, with who decides at each step and by when.",
+    "আপনার প্রতিষ্ঠানের জন্য এক পৃষ্ঠায় অভিযোগ নিষ্পত্তি প্রক্রিয়া আঁকুন, প্রতিটি ধাপে কে কখন সিদ্ধান্ত নেবেন তা উল্লেখ করে।"),
+  lesson(27, 4, "Harassment committee", "হয়রানি প্রতিরোধ কমিটি",
+    "Setting up and running a workplace harassment complaints committee, and protecting confidentiality throughout.",
+    "কর্মক্ষেত্রে হয়রানি সংক্রান্ত অভিযোগ কমিটি গঠন ও পরিচালনা, এবং পুরো প্রক্রিয়ায় গোপনীয়তা রক্ষা।",
+    "Write a short notice announcing your harassment complaints committee and how to reach it.",
+    "আপনার হয়রানি অভিযোগ কমিটি ও যোগাযোগের উপায় জানিয়ে একটি ছোট নোটিশ লিখুন।"),
+  quiz(28, 4),
+  {
+    day: 29,
+    week: 5,
+    kind: "CAPSTONE",
+    title: { en: "Capstone project", bn: "ক্যাপস্টোন প্রকল্প" },
+    content: {
+      en: "Build a small HR pack for a sample 100-person company: appointment letter, leave policy, a salary structure, an appraisal form and a final settlement calculation. Two assessors grade it against a published rubric.",
+      bn: "১০০ জনের একটি নমুনা প্রতিষ্ঠানের জন্য একটি ছোট HR প্যাক তৈরি করুন: নিয়োগপত্র, ছুটি নীতি, বেতন কাঠামো, মূল্যায়ন ফরম এবং চূড়ান্ত নিষ্পত্তির হিসাব। দুইজন মূল্যায়নকারী প্রকাশিত রুব্রিক অনুযায়ী নম্বর দেবেন।",
+    },
+    task: { en: "Upload your HR pack as one file.", bn: "আপনার HR প্যাক একটি ফাইলে আপলোড করুন।" },
+    minutes: 120,
+  },
+  {
+    day: 30,
+    week: 5,
+    kind: "EXAM",
+    title: { en: "Final exam + certificate", bn: "চূড়ান্ত পরীক্ষা + সনদ" },
+    content: {
+      en: "A timed exam with questions drawn at random from the bank. Pass this and the capstone to earn the MYHRCRAFT Certified HR Practitioner (30-Day) certificate.",
+      bn: "প্রশ্নব্যাংক থেকে এলোমেলোভাবে নেওয়া প্রশ্নের সময়সীমাবদ্ধ পরীক্ষা। এটি এবং ক্যাপস্টোনে উত্তীর্ণ হলে পাবেন MYHRCRAFT Certified HR Practitioner (30-Day) সনদ।",
+    },
+    task: { en: "Start the exam when you are ready. The timer cannot be paused.", bn: "প্রস্তুত হলে পরীক্ষা শুরু করুন। টাইমার থামানো যাবে না।" },
+    minutes: 45,
+  },
+];
