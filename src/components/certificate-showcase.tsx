@@ -79,7 +79,7 @@ export async function CertificatePreview() {
         <div aria-hidden className="absolute bg-[#e2e8e4]" style={{ left: `${(80 / 842) * 100}%`, right: `${(40 / 842) * 100}%`, bottom: `${(164 / 595) * 100}%`, height: "1px" }} />
         <Text y={122} size={13} bold>Certificate ID: HC-2026-XXXXXXX</Text>
         <Text y={100} size={13}>Issued: 1 Jan 2026</Text>
-        <Text y={78} size={10} muted>Verify at hrcraft.com/en/verify/HC-2026-XXXXXXX</Text>
+        <Text y={78} size={10} muted>Verify at myhrcraft.com/en/verify/HC-2026-XXXXXXX</Text>
         <div
           aria-hidden
           className="absolute [&>svg]:size-full"

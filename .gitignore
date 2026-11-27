@@ -26,3 +26,5 @@ Thumbs.db
 *.docx
 src/assets/photos/emdadul-karim/
 .shots.tmp.mjs
+.claude/
+CLAUDE.md
