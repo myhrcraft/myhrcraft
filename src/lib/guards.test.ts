@@ -46,6 +46,19 @@ describe("server actions", () => {
     expect(missing.map((action) => action.name)).toEqual([]);
   });
 
+  it("every action that takes arguments directly checks their types first", () => {
+    // Form actions get strings. Direct arguments arrive as JSON, where an object would become a database filter.
+    const files = ["actions/learning.ts", "actions/commerce.ts", "actions/public.ts", "actions/admin.ts"].map((file) => path.join(root, file));
+    const unchecked = files
+      .flatMap(actions)
+      .filter(({ body }) => {
+        const params = (body.match(/^export async function \w+\(([^)]*)\)/)?.[1] ?? "").trim();
+        const direct = params !== "" && !/^(_prev: [^,]+, )?form: FormData$/.test(params);
+        return direct && !/typeof \w+ !== "string"|Number\.isInteger\(/.test(body.split("\n").slice(1, 5).join("\n"));
+      });
+    expect(unchecked.map((action) => action.name)).toEqual([]);
+  });
+
   it("no action file is left unchecked", () => {
     const known = ["admin.ts", "learning.ts", "commerce.ts", "public.ts"];
     expect(readdirSync(path.join(root, "actions")).filter((file) => file.endsWith(".ts")).sort()).toEqual(known.sort());
@@ -58,6 +71,24 @@ describe("admin pages", () => {
     const files = walk(path.join(root, "app/admin"), (file) => /(page|layout)\.tsx$/.test(file));
     const missing = files.filter((file) => !/await requirePermission\(/.test(read(file)));
     expect(missing.map((file) => path.relative(root, file))).toEqual([]);
+  });
+});
+
+describe("learner pages", () => {
+  it("every signed-in page and layout checks the session itself", () => {
+    const files = walk(path.join(root, "app/[locale]/(app)"), (file) => /(page|layout)\.tsx$/.test(file));
+    const missing = files.filter((file) => !/await (requireUser|requirePermission)\(/.test(read(file)));
+    expect(missing.map((file) => path.relative(root, file))).toEqual([]);
+  });
+
+  it("the proxy keeps signed-out visitors away from every private area", () => {
+    const proxy = read(path.join(root, "proxy.ts"));
+    expect(proxy).toMatch(/getSessionCookie\(/);
+    expect(proxy).toMatch(/dashboard\|learn\|exam/);
+    expect(proxy).toMatch(/isAdmin\(pathname\)/);
+    // Every folder under (app) must be one of the guarded areas.
+    const areas = readdirSync(path.join(root, "app/[locale]/(app)")).filter((name) => statSync(path.join(root, "app/[locale]/(app)", name)).isDirectory());
+    expect(areas.filter((area) => !["dashboard", "learn", "exam"].includes(area))).toEqual([]);
   });
 });
 

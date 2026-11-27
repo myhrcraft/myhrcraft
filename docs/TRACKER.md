@@ -59,6 +59,26 @@ The owner renamed the company MYHRCRAFT and the client chose an eye-catching gre
 - [ ] Owner: confirm the logo and green on their own screen.
 - [ ] Domain: the certificate still says "hrcraft.com"; change it once the domain is chosen.
 
+## Side task: security check before the first push (2026-11-27)
+
+Reviewed before the code went to the public GitHub repository.
+
+- [x] **Leaks in the commit:** no keys, passwords or real connection strings; only `.example` env files with placeholders. A client proposal (MEP Group), another company's profile, the owner's raw photos and the Word documents are kept out by `.gitignore`.
+- [x] **Fixed, open redirect:** sign-in and sign-up accepted `?next=/\evil.com`, which browsers treat as another site. One tested check now (`src/lib/safe-next.ts`).
+- [x] **Fixed, unchecked action arguments:** four server actions take arguments straight from the browser; an object there could act as a database filter. All four now check types (practice answer, exam answer, tab switch, coupon).
+- [x] **Middleware:** `src/proxy.ts` now sends signed-out visitors to sign-in before `/admin`, the dashboard, lessons and exams load. It is a first gate only; every page, action and route still checks the session and permission itself.
+- [x] **API routes:** all nine reviewed. Private files, certificates and exam pages check the owner; payments are validated with the gateway (amount, currency, transaction); the cron job needs its secret; the test gateway runs only on localhost.
+- [x] **Guard tests added:** signed-in pages must check the session; the proxy must cover every private area; actions with direct arguments must check types. 62 unit tests pass.
+- [x] Checked on the running site: signed-out redirects, learner kept out of `/admin`, redirect tricks refused, a forged session cookie refused.
+
+**Multi-tenant:** the site is one company, not a multi-tenant platform. Two boundaries matter and both hold:
+- Each learner sees only their own orders, work, exams and certificates. Every query is scoped to the signed-in user.
+- Client companies are records only Admin and Manager can open. Client accounts have no permissions, and trainers see only projects with a task assigned to them.
+
+**Database-level isolation:** already in place against outside access. Row level security is on for every table, and the public Supabase API is refused for every table (Block 2). Per-user row security inside the app's own connection was not added. It would mean routing every one of the 340 query calls through a per-request database setting, with nothing to test it against until the live database is connected. Revisit in Block 12, or sooner if a client portal is built, which would make companies real tenants.
+
+- [ ] Browser (e2e) tests to re-run with the live database (Block 2).
+
 ---
 
 ## Block 0: Architecture and tracker

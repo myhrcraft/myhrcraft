@@ -6,6 +6,7 @@ import { getSessionUser } from "@/lib/session";
 import { SignUpForm } from "@/components/forms/auth-forms";
 import { resolveLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
+import { safeNext } from "@/lib/safe-next";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const locale = await resolveLocale(params);
   const { next } = await searchParams;
   // Only same-site paths are accepted, so this cannot be used as an open redirect.
-  const target = next && next.startsWith("/") && !next.startsWith("//") ? next : `/${locale}/dashboard`;
+  const target = safeNext(next) ?? `/${locale}/dashboard`;
   const user = await getSessionUser();
   if (user) redirect(target);
   const form = <SignUpForm locale={locale} next={target} google={googleEnabled} />;

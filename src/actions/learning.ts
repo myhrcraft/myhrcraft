@@ -38,6 +38,9 @@ export interface PracticeResult {
 }
 
 export async function answerPracticeAction(slug: string, selectedIndex: number, locale: Locale): Promise<PracticeResult> {
+  // Arguments arrive as JSON from the browser. An object here would become a database filter, so check types first.
+  if (typeof slug !== "string" || !Number.isInteger(selectedIndex) || selectedIndex < 0 || selectedIndex > 20) throw new Error("Invalid answer");
+  if (locale !== "en" && locale !== "bn") locale = "en";
   const question = await db.question.findFirstOrThrow({
     where: { slug, status: "PUBLISHED", pool: { in: ["PRACTICE", "BOTH"] } },
   });
@@ -360,6 +363,8 @@ export async function startChallengeExamAction(form: FormData) {
 export async function saveExamAnswerAction(attemptId: string, questionId: string, selected: number) {
   const user = await getSessionUser();
   if (!user) return { ok: false };
+  // Server actions accept any value from the browser: only a real option number may be stored.
+  if (typeof attemptId !== "string" || typeof questionId !== "string" || !Number.isInteger(selected) || selected < 0 || selected > 20) return { ok: false };
   const attempt = await db.examAttempt.findFirst({ where: { id: attemptId, userId: user.id, submittedAt: null } });
   if (!attempt || isPastDeadline(attempt.deadlineAt, new Date())) return { ok: false };
   const paper = attempt.paper as unknown as PaperItem[];
@@ -370,6 +375,7 @@ export async function saveExamAnswerAction(attemptId: string, questionId: string
 }
 
 export async function logTabSwitchAction(attemptId: string) {
+  if (typeof attemptId !== "string") return;
   const user = await getSessionUser();
   if (!user || (await isRateLimited("tab-switch", 60))) return;
   await db.examAttempt.updateMany({

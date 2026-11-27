@@ -9,6 +9,7 @@ import { resolveLocale } from "@/lib/i18n";
 import { PREVIEW } from "@/lib/preview";
 import { pageMeta } from "@/lib/seo";
 import { isStaffRole } from "@/lib/rbac";
+import { safeNext } from "@/lib/safe-next";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const locale = await resolveLocale(params);
   const { next, switch: switching } = await searchParams;
   // Only same-site paths are accepted, so this cannot be used as an open redirect.
-  const explicit = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+  const explicit = safeNext(next);
   const target = explicit ?? `/${locale}/dashboard`;
   const user = await getSessionUser();
   const isStaff = isStaffRole(user?.role);

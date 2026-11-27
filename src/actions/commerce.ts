@@ -16,6 +16,8 @@ import type { ItemType } from "@/generated/prisma/client";
 const GUEST_ALLOWED: ItemType[] = ["BATCH"];
 
 export async function checkCouponAction(code: string, itemType: ItemType, subtotal: number) {
+  // Arguments arrive as JSON from the browser, so check their types before they reach a query.
+  if (typeof code !== "string" || code.length > 40 || typeof itemType !== "string" || !Number.isFinite(subtotal) || subtotal < 0) return null;
   if (await isRateLimited("coupon", 15)) return null;
   const coupon = await findCoupon(code, itemType);
   if (!coupon) return null;
