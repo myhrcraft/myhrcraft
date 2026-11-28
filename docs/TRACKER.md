@@ -57,7 +57,7 @@ The owner renamed the company MYHRCRAFT and the client chose an eye-catching gre
 - [x] Type check clean; 57 unit tests pass; home, About, consultancy, courses and 30-Day pages checked in English, Bangla, dark mode and phone width with no browser errors.
 - [ ] Browser (e2e) tests not re-run after the redesign.
 - [ ] Owner: confirm the logo and green on their own screen.
-- [ ] Domain: the certificate still says "hrcraft.com"; change it once the domain is chosen.
+- [x] Domain: myhrcraft.com, live since 2026-11-28; certificates take the address from `NEXT_PUBLIC_SITE_URL`.
 
 ## Side task: security check before the first push (2026-11-27)
 
@@ -78,6 +78,15 @@ Reviewed before the code went to the public GitHub repository.
 **Database-level isolation:** already in place against outside access. Row level security is on for every table, and the public Supabase API is refused for every table (Block 2). Per-user row security inside the app's own connection was not added. It would mean routing every one of the 340 query calls through a per-request database setting, with nothing to test it against until the live database is connected. Revisit in Block 12, or sooner if a client portal is built, which would make companies real tenants.
 
 - [ ] Browser (e2e) tests to re-run with the live database (Block 2).
+
+## Side task: first live deployment (2026-11-28)
+
+- [x] Vercel build fixed: `prisma generate` runs on install without a database address.
+- [x] Live database: the Supabase project is in Tokyo (`ap-northeast-1`), reached through the pooler. `npm run supabase -- setup` passed every check: 50 tables with row level security, the API roles refused, a private bucket, one admin, no demo data.
+- [x] Vercel settings: every filled value from `.env.vercel` is set for Production. Functions run in Tokyo (`hnd1`), next to the database.
+- [x] Domain: `myhrcraft.com` points at Vercel (A record at Hostinger), with HTTPS. `www` redirects to it, because sign-in trusts only `https://myhrcraft.com`.
+- [x] Checked live: public pages in both languages, the health check, the sign-in service, and signed-out redirects from `/admin` and the dashboard.
+- [ ] SMTP (Block 10), payments (Block 9), and Vercel Pro or a VPS before taking money (Hobby forbids commercial use).
 
 ---
 
