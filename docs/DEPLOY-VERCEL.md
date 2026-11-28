@@ -45,7 +45,7 @@ Also in Supabase: **Project Settings → Data API**: turn the Data API off if yo
 
 1. Put the code in a private GitHub repository and import it in Vercel, or run `npx vercel` in this folder. `.vercelignore` keeps `.env` files, local data and the Word documents out of the upload.
 2. **Settings → Environment Variables → Import .env**: choose `.env.vercel`, environment **Production**. You can remove `DIRECT_URL`, `SUPABASE_ANON_KEY` and `SEED_ADMIN_PASSWORD` from Vercel afterwards; only this computer needs them.
-3. **Settings → Functions → Region**: the region nearest your Supabase project (`vercel.json` uses Singapore, `sin1`). If Supabase is in Mumbai, use `bom1`.
+3. **Settings → Functions → Region**: the region nearest your Supabase project (`vercel.json` uses Tokyo, `hnd1`, because the Supabase project is in ap-northeast-1). Singapore is `sin1`, Mumbai `bom1`.
 4. Deploy. On start the site checks its settings. If a secret is weak, a URL is not https, or the database points at localhost, it refuses to start and the Vercel log lists every `[env]` problem.
 
 ## 4. Connect the domain
